@@ -1,0 +1,33 @@
+QAZAQSTAN — Discover the Land of Wonders
+Photo credits
+=========================================
+
+All 9 photographs were supplied by the project owner. They were only
+renamed and resized for the web (longest side at most 1600 px). No other
+images, external image URLs or generated pictures are used.
+
+The original authors and licences were not included with the files, so
+they are marked "not provided" below. Fill these in from the place where
+each photo was downloaded before showing the site outside the booth or
+posting it online.
+
+File                      Shows                                         Author          Licence
+------------------------  --------------------------------------------  --------------  --------------
+assets/baiterek.jpg       Baiterek tower, Astana (home screen)          not provided    not provided
+assets/kolsai.jpg         Kolsai Lakes, Almaty Region, Kazakhstan       not provided    not provided
+assets/almaty.jpg         Almaty with the Tian Shan mountains           not provided    not provided
+assets/astana.jpg         Astana skyline with the Nur Alem sphere       not provided    not provided
+assets/shymbulak.jpg      Shymbulak ski resort, Almaty, Kazakhstan      not provided    not provided
+assets/kaindy.jpg         Lake Kaindy, Almaty Region, Kazakhstan        not provided    not provided
+assets/switzerland-1.jpg  Lauterbrunnen Valley, Switzerland             not provided    not provided
+assets/switzerland-2.jpg  Mountain lake in the Swiss Alps               not provided    not provided
+assets/beshbarmak.jpg     Beshbarmak                                    not provided    not provided
+
+Other material
+--------------
+Map outlines (js/map-data.js): Natural Earth 1:50m country boundaries,
+public domain (naturalearthdata.com), via the world-atlas package.
+Fonts (loaded online): Manrope (SIL Open Font License, Google Fonts);
+Pretendard (SIL Open Font License, Kil Hyung-jin).
+The Kazakhstan and Switzerland flags, the ornaments and the 7 question
+illustrations (js/illustrations.js) are drawn in code for this project.

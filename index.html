@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QAZAQSTAN — Discover the Land of Wonders</title>
+<meta name="claude:search" content="A light, phone-first Kazakhstan quiz for a Korean high school culture booth. It opens on a large photo of the Baiterek tower in Astana with a huge QAZAQSTAN wordmark crossing the photo's edge, then runs a 15-question O/X quiz with photos and drawn illustrations (including Kazakhstan-or-Switzerland landscape guesses), followed by a bonus map game where visitors guess how many South Koreas fit inside Kazakhstan, and a final score. Bright white and sky blue with gold, like a tourism campaign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Welcome -->
+  <section class="screen hero" id="hero" aria-labelledby="mark">
+    <header class="top">
+      <span class="brand"><span class="flag-slot"></span><span>Qazaqstan</span></span>
+      <span class="top-note">카자흐스탄 문화 부스</span>
+    </header>
+
+    <figure class="plate">
+      <img src="assets/baiterek.jpg" alt="가을 단풍 사이로 보이는 아스타나의 바이테렉 타워와 고층 빌딩" fetchpriority="high">
+      <span class="hoist" aria-hidden="true"></span>
+      <figcaption>Baiterek, Astana</figcaption>
+    </figure>
+
+    <h1 class="mark" id="mark" aria-label="QAZAQSTAN">
+      <span class="layer ink" aria-hidden="true"></span>
+      <span class="layer light" aria-hidden="true"></span>
+    </h1>
+
+    <div class="intro">
+      <div class="intro-text">
+        <p class="tagline">Discover the Land of Wonders</p>
+        <p class="welcome">끝없는 자연과 다채로운 문화가 있는 나라,<br>카자흐스탄에 오신 것을 환영합니다.</p>
+      </div>
+      <div class="intro-cta">
+        <button class="btn primary big" id="start" type="button">
+          <span class="en">START THE JOURNEY</span>
+          <span class="ko">O/X 퀴즈 15문제 + 보너스 게임</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- O/X quiz -->
+  <section class="screen quiz" id="quiz" hidden aria-label="O/X 퀴즈">
+    <header class="qbar">
+      <button class="iconbtn" data-home type="button" aria-label="처음 화면으로"><span class="flag-slot"></span></button>
+      <div class="progress">
+        <span class="count" id="count">01 / 15</span>
+        <span class="rail" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="rail"><i id="fill"></i></span>
+      </div>
+    </header>
+    <div class="qstage" id="qstage"></div>
+  </section>
+
+  <!-- Result -->
+  <section class="screen result" id="result" hidden aria-labelledby="rtitle">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="rbox">
+      <div class="rflag flag-slot"></div>
+      <p class="rlabel">Your score</p>
+      <p class="score"><span id="num">0</span><span class="of">/ 15</span></p>
+      <h2 class="rtitle" id="rtitle"></h2>
+      <p class="rko" id="rko"></p>
+      <p class="rnote" id="rnote"></p>
+      <p class="rbonus" id="rbonus"></p>
+      <p class="booth">부스에서 내 이름을 카자흐어로 써 드려요. 책갈피 받아 가세요!</p>
+      <div class="ractions">
+        <button class="btn primary big" id="restart" type="button"><span class="en">RESTART QUIZ</span><span class="ko">다시 하기</span></button>
+        <button class="btn ghost" data-home type="button">처음 화면으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map game -->
+  <section class="screen mapgame" id="map" hidden aria-labelledby="mtitle">
+    <header class="qbar">
+      <button class="iconbtn" data-home type="button" aria-label="처음 화면으로"><span class="flag-slot"></span></button>
+      <div class="progress"><span class="count">BONUS</span><span class="rail full"><i></i></span></div>
+    </header>
+    <div class="mwrap">
+      <div class="mhead">
+        <p class="bonus-tag">보너스 게임</p>
+        <h2 id="mtitle">카자흐스탄 안에<br>한국이 몇 개 들어갈까?</h2>
+        <p>노란 한국을 손가락으로 끌어서 대 보세요. 두 지도는 같은 비율이에요.</p>
+      </div>
+      <figure class="mapbox">
+        <svg id="msvg" viewBox="0 0 1000 540" role="img" aria-label="카자흐스탄 지도와 같은 비율의 한국 지도"></svg>
+        <button class="addk" id="addK" type="button">+ 한국 하나 더</button>
+      </figure>
+      <div class="mpanel" id="mpanel">
+        <div class="guess">
+          <span class="glabel">내 예상</span>
+          <div class="gnum"><button class="step" id="gminus" type="button" aria-label="하나 빼기">−</button><output id="gval">10</output><span class="gunit">개</span><button class="step" id="gplus" type="button" aria-label="하나 더하기">+</button></div>
+          <input id="grange" type="range" min="1" max="50" value="10" aria-label="내 예상 개수">
+        </div>
+        <button class="btn primary big wide" id="check" type="button"><span class="en">CHECK</span><span class="ko">정답 확인</span></button>
+      </div>
+      <div class="manswer" id="manswer" hidden aria-live="polite">
+        <p class="mguess" id="mguess"></p>
+        <p class="mcount"><small class="approx" id="approx">약</small><span id="mnum">0</span><small>개</small></p>
+        <p class="mmsg" id="mmsg"></p>
+        <p class="mfact">카자흐스탄은 약 272만 ㎢, 한국은 약 10만 ㎢. 한국이 약 27개나 들어가요!</p>
+        <div class="ractions">
+          <button class="btn ghost" id="mretry" type="button">다시 해 보기</button>
+          <button class="btn primary" id="toResult" type="button"><span class="en">SEE MY SCORE</span><span class="ko">결과 보기</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="js/map-data.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
